@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIG Logistic — Jasa Impor & Pengiriman Barang China–Indonesia</title>
+    <meta
+      name="description"
+      content="CIG Logistic membantu Anda membeli, mengirim, dan mengurus barang dari China sampai ke Indonesia: cek ongkir, sourcing produk, pengiriman laut & udara, dan urus bea cukai."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ink: #0e2438;
+        --ink-soft: #1b3a55;
+        --paper: #f7f4ed;
+        --paper-2: #efeadd;
+        --cargo: #e8531b;
+        --jade: #1f7a6b;
+        --slate: #5a6b7a;
+        --line: #d9d2c2;
+        --maxw: 1120px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Archivo", sans-serif;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(247, 244, 237, 0.86);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--ink);
+        display: grid;
+        place-items: center;
+        color: var(--paper);
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: 15px;
+      }
+      nav {
+        display: flex;
+        gap: 30px;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      nav a {
+        color: var(--slate);
+        transition: color 0.2s;
+      }
+      nav a:hover {
+        color: var(--ink);
+      }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--cargo);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        font-family: "Archivo";
+      }
+      @media (max-width: 760px) {
+        nav {
+          display: none;
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 84px 0 40px;
+      }
+      .eyebrow {
+        font-family: "Archivo";
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cargo);
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-weight: 900;
+        font-size: clamp(38px, 6.4vw, 76px);
+        max-width: 14ch;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--cargo);
+      }
+      .hero p.lead {
+        margin-top: 22px;
+        font-size: clamp(17px, 2vw, 21px);
+        max-width: 52ch;
+        color: var(--ink-soft);
+      }
+      .hero-actions {
+        margin-top: 34px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Archivo";
+        font-weight: 700;
+        font-size: 15px;
+        padding: 15px 26px;
+        border-radius: 999px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+      .btn-primary {
+        background: var(--cargo);
+        color: #fff;
+        box-shadow: 0 10px 24px -10px rgba(232, 83, 27, 0.7);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        border: 1.5px solid var(--ink);
+        color: var(--ink);
+      }
+      .btn-ghost:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      /* ---------- route signature ---------- */
+      .route {
+        margin: 62px 0 8px;
+        background: var(--ink);
+        border-radius: 20px;
+        padding: 38px 34px;
+        color: var(--paper);
+        position: relative;
+        overflow: hidden;
+      }
+      .route-label {
+        font-family: "Archivo";
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #9db4c7;
+        margin-bottom: 26px;
+      }
+      .track {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .node {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      .node .cn {
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: clamp(18px, 3vw, 30px);
+        letter-spacing: -0.01em;
+      }
+      .node .sub {
+        font-size: 12px;
+        color: #9db4c7;
+        letter-spacing: 0.04em;
+      }
+      .node.right {
+        text-align: right;
+        align-items: flex-end;
+      }
+      .path {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, #2c4a66 0 100%);
+        position: relative;
+        border-radius: 2px;
+        margin: 0 6px;
+      }
+      .path::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          #9db4c7 0 8px,
+          transparent 8px 16px
+        );
+        opacity: 0.5;
+      }
+      .ship {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--cargo);
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 4px rgba(232, 83, 27, 0.25);
+        animation: sail 5.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+      }
+      @keyframes sail {
+        0% {
+          left: 0;
+        }
+        50% {
+          left: 100%;
+        }
+        50.01% {
+          left: 0;
+          opacity: 0;
+        }
+        55% {
+          opacity: 1;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+      .route-foot {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        font-size: 13px;
+        color: #b9c8d6;
+      }
+      .route-foot b {
+        color: #fff;
+        font-family: "Archivo";
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ship {
+          animation: none;
+          left: 46%;
+        }
+      }
+
+      /* ---------- section frame ---------- */
+      section {
+        padding: 66px 0;
+      }
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 38px;
+      }
+      .sec-num {
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: 14px;
+        color: var(--cargo);
+        border: 1.5px solid var(--cargo);
+        border-radius: 6px;
+        padding: 3px 9px;
+        letter-spacing: 0.05em;
+      }
+      .sec-head h2 {
+        font-weight: 900;
+        font-size: clamp(26px, 3.6vw, 40px);
+      }
+
+      /* ---------- services ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      @media (max-width: 680px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+        transition:
+          transform 0.18s,
+          border-color 0.18s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--cargo);
+      }
+      .card .ic {
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: 13px;
+        color: var(--jade);
+        letter-spacing: 0.1em;
+        margin-bottom: 14px;
+      }
+      .card h3 {
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 15px;
+        color: var(--slate);
+      }
+
+      /* ---------- steps ---------- */
+      .steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 56px;
+      }
+      @media (max-width: 680px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+      .step {
+        display: flex;
+        gap: 18px;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .step .n {
+        font-family: "Archivo";
+        font-weight: 900;
+        font-size: 30px;
+        color: var(--cargo);
+        line-height: 1;
+        min-width: 46px;
+      }
+      .step h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .step p {
+        font-size: 15px;
+        color: var(--slate);
+      }
+
+      /* ---------- contact ---------- */
+      .contact {
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 22px;
+        padding: clamp(34px, 5vw, 60px);
+      }
+      .contact h2 {
+        color: #fff;
+        font-weight: 900;
+        font-size: clamp(28px, 4vw, 46px);
+        max-width: 16ch;
+      }
+      .contact p.sub {
+        color: #9db4c7;
+        margin-top: 14px;
+        max-width: 48ch;
+      }
+      .contact-grid {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      @media (max-width: 680px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .ci {
+        border-top: 1px solid #2c4a66;
+        padding-top: 16px;
+      }
+      .ci .k {
+        font-family: "Archivo";
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #9db4c7;
+        margin-bottom: 6px;
+      }
+      .ci .v {
+        font-size: 16px;
+        font-weight: 500;
+        word-break: break-word;
+      }
+      .ci .v a {
+        border-bottom: 1px solid var(--cargo);
+      }
+      .ph {
+        background: rgba(232, 83, 27, 0.18);
+        border: 1px dashed var(--cargo);
+        border-radius: 6px;
+        padding: 1px 7px;
+        font-size: 14px;
+        color: #ffd2be;
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        padding: 40px 0;
+        border-top: 1px solid var(--line);
+        color: var(--slate);
+        font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      footer .fbrand {
+        font-family: "Archivo";
+        font-weight: 900;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><span class="mark">CIG</span>CIG&nbsp;Logistic</div>
+        <nav>
+          <a href="#layanan">Layanan</a>
+          <a href="#cara">Cara Kerja</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+        <a class="nav-cta" href="https://wa.me/6281372037557"
+          >Hubungi via WhatsApp</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="eyebrow">Jasa Impor China → Indonesia</div>
+        <h1>Barang dari China, <em>sampai ke tangan Anda.</em></h1>
+        <p class="lead">
+          CIG Logistic membantu Anda mencari produk, menghitung ongkos kirim,
+          dan mengurus pengiriman barang dari China hingga tiba di Indonesia —
+          laut maupun udara, lengkap dengan urusan bea cukai.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/6281372037557"
+            >Tanya & Cek Ongkir</a
+          >
+          <a class="btn btn-ghost" href="#cara">Lihat Cara Kerja</a>
+        </div>
+
+        <div class="route">
+          <div class="route-label">Jalur Pengiriman</div>
+          <div class="track">
+            <div class="node">
+              <span class="cn">广州 / 深圳</span>
+              <span class="sub">Guangzhou · Shenzhen, China</span>
+            </div>
+            <div class="path"><span class="ship"></span></div>
+            <div class="node right">
+              <span class="cn">Indonesia</span>
+              <span class="sub">Jakarta · Batam · seluruh kota</span>
+            </div>
+          </div>
+          <div class="route-foot">
+            <span><b>Laut & Udara</b> &nbsp;pilihan sesuai budget</span>
+            <span><b>Tracking</b> &nbsp;update di setiap tahap</span>
+            <span><b>All-in</b> &nbsp;ongkir + handling jelas di awal</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="layanan" class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Layanan kami</h2>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ic">SOURCING</div>
+            <h3>Cari & beli barang</h3>
+            <p>
+              Kirim link Taobao, 1688, atau toko China lainnya — kami bantu cek,
+              pesan, dan tampung barang Anda di gudang China.
+            </p>
+          </div>
+          <div class="card">
+            <div class="ic">ONGKIR</div>
+            <h3>Cek ongkos kirim</h3>
+            <p>
+              Hitung estimasi biaya pengiriman berdasarkan berat, volume, dan
+              tujuan sebelum Anda memutuskan.
+            </p>
+          </div>
+          <div class="card">
+            <div class="ic">SHIPPING</div>
+            <h3>Pengiriman laut & udara</h3>
+            <p>
+              Pilih jalur sesuai kebutuhan: laut untuk volume besar yang hemat,
+              udara untuk yang butuh cepat.
+            </p>
+          </div>
+          <div class="card">
+            <div class="ic">CUSTOMS</div>
+            <h3>Urus bea cukai</h3>
+            <p>
+              Pengurusan dokumen dan kepabeanan agar barang Anda lolos dengan
+              aman sampai tujuan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="cara" class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Cara kerja</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="n">01</span>
+            <div>
+              <h3>Tanya & konsultasi</h3>
+              <p>
+                Hubungi kami via WhatsApp, ceritakan barang yang Anda butuhkan.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <div>
+              <h3>Cek ongkir</h3>
+              <p>Kami hitung estimasi biaya dan waktu pengiriman.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <div>
+              <h3>Order & bayar</h3>
+              <p>
+                Setelah deal, kami proses pembelian dan pengumpulan barang di
+                China.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">04</span>
+            <div>
+              <h3>Kirim & lacak</h3>
+              <p>
+                Barang dikirim ke Indonesia dengan update tracking di tiap
+                tahap.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">05</span>
+            <div>
+              <h3>Sampai tujuan</h3>
+              <p>Barang tiba dan diserahkan — beres, aman, sesuai estimasi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" class="wrap">
+        <div class="contact">
+          <h2>Siap impor barang pertama Anda?</h2>
+          <p class="sub">
+            Chat kami untuk tanya-tanya, cek ongkir, atau diskusi kebutuhan
+            impor Anda. Respon cepat di jam kerja.
+          </p>
+          <div class="contact-grid">
+            <div class="ci">
+              <div class="k">WhatsApp</div>
+              <div class="v">
+                <a href="https://wa.me/6281372037557">0813-7203-7557</a>
+              </div>
+            </div>
+            <div class="ci">
+              <div class="k">Email</div>
+              <div class="v">
+                <a href="mailto:cakrawalaimporglobal@gmail.com"
+                  >cakrawalaimporglobal@gmail.com</a
+                >
+              </div>
+            </div>
+            <div class="ci">
+              <div class="k">Alamat</div>
+              <div class="v">Permata Baloi D1 No. 28, Batam</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span class="fbrand">CIG Logistic — Cakrawala Impor Global</span>
+      <span>Jasa impor & pengiriman barang China–Indonesia · © 2026</span>
+    </footer>
+  </body>
+</html>
